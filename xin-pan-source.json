@@ -5610,6 +5610,27 @@
    }
   },
   {
+   "name": "Echo-1.1.2-beta",
+   "bundleIdentifier": "com.iosxn.8ea6fa24.e6ac62",
+   "developerName": "小昕网盘",
+   "subtitle": "小说听书",
+   "localizedDescription": "Echo-1.1.2-beta",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "1.1.2",
+     "date": "2026-12-26T22:46:57.417+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E5%B0%8F%E8%AF%B4%E5%90%AC%E4%B9%A6/Echo-1.1.2-beta.ipa",
+     "size": 5751422
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
    "name": "Egern-2.21.0_798_patched",
    "bundleIdentifier": "com.iosxn.50a07b95.43ef2a",
    "developerName": "小昕网盘",
@@ -10692,6 +10713,27 @@
    }
   },
   {
+   "name": "Instagram_460_Ryuk210_iOS16.3+",
+   "bundleIdentifier": "com.iosxn.instagram.c790d4",
+   "developerName": "小昕网盘",
+   "subtitle": "Instagram",
+   "localizedDescription": "Instagram_460_Ryuk210_iOS16.3+",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "16.3",
+     "date": "2026-12-26T11:17:13.754+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/Instagram/Instagram_460_Ryuk210_iOS16.3%2B.ipa",
+     "size": 423253378
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
    "name": "Instagram_IGF1.94_410.1.0",
    "bundleIdentifier": "com.iosxn.6b05e6dd.fadd5a",
    "developerName": "小昕网盘",
@@ -12301,6 +12343,27 @@
      "date": "2026-12-20T21:43:10.522+08:00",
      "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/3uFPSyn/Loon_3.5.3_3uFPSync.ipa",
      "size": 47978463
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
+   "name": "Loon_3.5.5_3uFPSync",
+   "bundleIdentifier": "com.iosxn.3ufpsyn.db2082",
+   "developerName": "小昕网盘",
+   "subtitle": "3uFPSyn",
+   "localizedDescription": "Loon_3.5.5_3uFPSync",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "3.5.5",
+     "date": "2026-12-26T11:18:46.041+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/3uFPSyn/Loon_3.5.5_3uFPSync.ipa",
+     "size": 53720805
     }
    ],
    "appPermissions": {
@@ -27744,6 +27807,27 @@
    }
   },
   {
+   "name": "WQFiles_0.9.92 ",
+   "bundleIdentifier": "com.iosxn.wqfiles.966ea0",
+   "developerName": "小昕网盘",
+   "subtitle": "WQFiles文件管理器",
+   "localizedDescription": "WQFiles_0.9.92 ",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "0.9.92",
+     "date": "2026-12-26T11:18:36.243+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/WQFiles%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86%E5%99%A8/WQFiles_0.9.92%20.ipa",
+     "size": 4390961
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
    "name": "WQFiles_汉化版_v0.6",
    "bundleIdentifier": "com.iosxn.7ba2fcc3.1718ca",
    "developerName": "小昕网盘",
@@ -29068,27 +29152,6 @@
   },
   {
    "name": "X_11.91_BHT",
-   "bundleIdentifier": "com.iosxn.50a07b95.555641",
-   "developerName": "小昕网盘",
-   "subtitle": "破姐应用⑥",
-   "localizedDescription": "X_11.91_BHT",
-   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
-   "tintColor": "FF0000",
-   "versions": [
-    {
-     "version": "11.91",
-     "date": "2026-05-17T19:21:00.66+08:00",
-     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E7%A0%B4%E5%A7%90%E5%BA%94%E7%94%A8%E2%91%A5/X_11.91_BHT.ipa",
-     "size": 209149173
-    }
-   ],
-   "appPermissions": {
-    "entitlements": [],
-    "privacy": {}
-   }
-  },
-  {
-   "name": "X_11.91_BHT",
    "bundleIdentifier": "com.iosxn.x.339193",
    "developerName": "小昕网盘",
    "subtitle": "X（推特）",
@@ -29109,19 +29172,19 @@
    }
   },
   {
-   "name": "X_11.91_NFB",
-   "bundleIdentifier": "com.iosxn.50a07b95.d9445a",
+   "name": "X_11.91_BHT",
+   "bundleIdentifier": "com.iosxn.50a07b95.555641",
    "developerName": "小昕网盘",
    "subtitle": "破姐应用⑥",
-   "localizedDescription": "X_11.91_NFB",
+   "localizedDescription": "X_11.91_BHT",
    "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
    "tintColor": "FF0000",
    "versions": [
     {
      "version": "11.91",
-     "date": "2026-05-17T19:20:56.16+08:00",
-     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E7%A0%B4%E5%A7%90%E5%BA%94%E7%94%A8%E2%91%A5/X_11.91_NFB.ipa",
-     "size": 211342927
+     "date": "2026-05-17T19:21:00.66+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E7%A0%B4%E5%A7%90%E5%BA%94%E7%94%A8%E2%91%A5/X_11.91_BHT.ipa",
+     "size": 209149173
     }
    ],
    "appPermissions": {
@@ -29142,6 +29205,27 @@
      "version": "11.91",
      "date": "2026-05-18T08:07:56.677+08:00",
      "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/X%EF%BC%88%E6%8E%A8%E7%89%B9%EF%BC%89/X_11.91_NFB.ipa",
+     "size": 211342927
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
+   "name": "X_11.91_NFB",
+   "bundleIdentifier": "com.iosxn.50a07b95.d9445a",
+   "developerName": "小昕网盘",
+   "subtitle": "破姐应用⑥",
+   "localizedDescription": "X_11.91_NFB",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "11.91",
+     "date": "2026-05-17T19:20:56.16+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E7%A0%B4%E5%A7%90%E5%BA%94%E7%94%A8%E2%91%A5/X_11.91_NFB.ipa",
      "size": 211342927
     }
    ],
@@ -29332,6 +29416,27 @@
      "date": "2026-10-18T12:18:43.677+08:00",
      "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/X%EF%BC%88%E6%8E%A8%E7%89%B9%EF%BC%89/X_Twitter_12.35_NFX7.2.ipa",
      "size": 282333821
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
+   "name": "X_Twitter_12.55_NFB7501",
+   "bundleIdentifier": "com.iosxn.x.184b91",
+   "developerName": "小昕网盘",
+   "subtitle": "X（推特）",
+   "localizedDescription": "X_Twitter_12.55_NFB7501",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "12.55",
+     "date": "2026-12-26T11:16:38.804+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/X%EF%BC%88%E6%8E%A8%E7%89%B9%EF%BC%89/X_Twitter_12.55_NFB7501.ipa",
+     "size": 328577222
     }
    ],
    "appPermissions": {
@@ -39399,6 +39504,27 @@
    }
   },
   {
+   "name": "小红书_9.61_红薯液态1.9",
+   "bundleIdentifier": "com.iosxn.ae26bb04.2a0543",
+   "developerName": "小昕网盘",
+   "subtitle": "小红书",
+   "localizedDescription": "小红书_9.61_红薯液态1.9",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "9.61",
+     "date": "2026-12-26T11:16:09.237+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E5%B0%8F%E7%BA%A2%E4%B9%A6/%E5%B0%8F%E7%BA%A2%E4%B9%A6_9.61_%E7%BA%A2%E8%96%AF%E6%B6%B2%E6%80%811.9.ipa",
+     "size": 222353279
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
    "name": "小红书_9.8_去水印",
    "bundleIdentifier": "com.iosxn.ae26bb04.44128b",
    "developerName": "小昕网盘",
@@ -41386,6 +41512,27 @@
      "date": "2026-12-13T22:13:19.697+08:00",
      "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E5%BF%AB%E6%89%8B/%E5%BF%AB%E6%89%8B_14.11.20_%E8%B5%9B%E5%8D%9A%E7%89%88%20.ipa",
      "size": 316894777
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  },
+  {
+   "name": "快手_14.11.40_赛博版",
+   "bundleIdentifier": "com.iosxn.f32c0a2a.b69ef2",
+   "developerName": "小昕网盘",
+   "subtitle": "快手",
+   "localizedDescription": "快手_14.11.40_赛博版",
+   "iconURL": "https://tc.iosxin.top/imgs/2025/03/5ef1325a045bbfea.png",
+   "tintColor": "FF0000",
+   "versions": [
+    {
+     "version": "14.11.40",
+     "date": "2026-12-26T11:16:18.975+08:00",
+     "downloadURL": "https://pan.iosxn.cn/d/ipa%E8%B5%84%E6%BA%90/%E5%BF%AB%E6%89%8B/%E5%BF%AB%E6%89%8B_14.11.40_%E8%B5%9B%E5%8D%9A%E7%89%88.ipa",
+     "size": 319588584
     }
    ],
    "appPermissions": {
