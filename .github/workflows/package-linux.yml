@@ -20,6 +20,7 @@ jobs:
           ls -lh
           gcc -O2 -o dylibify dylibify.c
           curl -fsSL -o lc.ipa "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa"
+          sudo apt-get update -qq && sudo apt-get install -y -qq libplist-dev libssl-dev
           git clone --depth 1 https://github.com/ProcursusTeam/ldid.git ldid-src
           make -C ldid-src -j4
           LDID=ldid-src/ldid
