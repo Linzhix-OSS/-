@@ -16,17 +16,13 @@ jobs:
       - name: Patch GrandSlam headers
         run: |
           python3 - << 'PY'
-          import pathlib
-          p=pathlib.Path("Dependencies/SideSign/Sources/DeveloperPortal/Authentication.swift")
-          s=p.read_text()
-          old='''            request.setValue(Constants.GrandSlam.clientBundleID, forHTTPHeaderField: "X-Apple-I-Client-Bundle-Id")
-              request.setValue(Constants.GrandSlam.clientAppName, forHTTPHeaderField: "X-Apple-Client-App-Name")'''
-          new=old+'''
-              request.setValue(Constants.GrandSlam.authApp, forHTTPHeaderField: "X-Apple-App-Info")
-              request.setValue("26.0", forHTTPHeaderField: "X-Xcode-Version")
-              request.setValue(anisetteData.serialNumber.isEmpty ? "C02000000000" : anisetteData.serialNumber, forHTTPHeaderField: "X-Apple-I-SRL-NO")'''
-          assert old in s, "pattern not found"
-          p.write_text(s.replace(old,new))
+          import pathlib, re
+          p = pathlib.Path("Dependencies/SideSign/Sources/DeveloperPortal/Authentication.swift")
+          s = p.read_text()
+          anchor = 'forHTTPHeaderField: "X-Apple-Client-App-Name")'
+          assert anchor in s
+          add = anchor + '\n            request.setValue(Constants.GrandSlam.authApp, forHTTPHeaderField: "X-Apple-App-Info")\n            request.setValue("26.0", forHTTPHeaderField: "X-Xcode-Version")\n            request.setValue(anisetteData.serialNumber.isEmpty ? "C02000000000" : anisetteData.serialNumber, forHTTPHeaderField: "X-Apple-I-SRL-NO")'
+          p.write_text(s.replace(anchor, add, 1))
           print("patched")
           PY
       - name: Set build version
