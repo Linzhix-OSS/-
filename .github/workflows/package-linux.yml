@@ -34,7 +34,6 @@ jobs:
           ../dylibify ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore.dylib
           rm ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore
           mv ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore.dylib ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore
-          "../$LDID" -S"" ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore || "../$LDID" -S ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore
           curl -fsSL -o Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/LCAppInfo.plist "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/.github/sidelc/LCAppInfo.plist"
           cp ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/Intents.intentdefinition ./Payload/LiveContainer.app/ || true
           cp ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/ViewApp.intentdefinition ./Payload/LiveContainer.app/ || true
