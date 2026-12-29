@@ -1,0 +1,92 @@
+name: Build SideStore Fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: LiveContainer/SideStore
+          submodules: recursive
+          persist-credentials: false
+      - name: Patch GrandSlam headers
+        run: |
+          python3 - << 'PY'
+          import pathlib
+          p=pathlib.Path("Dependencies/SideSign/Sources/DeveloperPortal/Authentication.swift")
+          s=p.read_text()
+          old='''            request.setValue(Constants.GrandSlam.clientBundleID, forHTTPHeaderField: "X-Apple-I-Client-Bundle-Id")
+              request.setValue(Constants.GrandSlam.clientAppName, forHTTPHeaderField: "X-Apple-Client-App-Name")'''
+          new=old+'''
+              request.setValue(Constants.GrandSlam.authApp, forHTTPHeaderField: "X-Apple-App-Info")
+              request.setValue("26.0", forHTTPHeaderField: "X-Xcode-Version")
+              request.setValue(anisetteData.serialNumber.isEmpty ? "C02000000000" : anisetteData.serialNumber, forHTTPHeaderField: "X-Apple-I-SRL-NO")'''
+          assert old in s, "pattern not found"
+          p.write_text(s.replace(old,new))
+          print("patched")
+          PY
+      - name: Set build version
+        run: |
+          version=$(python3 scripts/ci/workflow.py get-marketing-version)
+          rev=$(python3 scripts/ci/workflow.py commit-id)
+          version=$(python3 scripts/ci/workflow.py compute-normalized "$version" "$GITHUB_RUN_NUMBER" "$rev")
+          python3 scripts/ci/workflow.py set-marketing-version "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Prepare Xcode
+        id: xcode
+        uses: owngoal-dev/xcodebuild-linux-action-arm64@06cedbf79494d5093870bc0a1c5e0f9b0b9dceef
+        with:
+          toolchain-sha256: c04a30720cd197c880d288b67346fccc023b634e8106d0053c4f115c22db745d
+          toolchain-extras-sha256: d3fcf4389ee0edd6821f0884a521d584800cf27ec87fbd7c8c39c7f52e9a3576
+          prepare-swiftpm: "true"
+          enable-network: "true"
+      - name: OpenSSL headers
+        shell: bash
+        working-directory: ${{ steps.xcode.outputs.root }}/work
+        run: |
+          headers=SourcePackages/artifacts/remotepairingkit/OpenSSL/OpenSSL.xcframework/ios-arm64/OpenSSL.framework/Headers
+          mkdir -p ci-include
+          ln -sfn "../$headers" ci-include/openssl
+          test -f ci-include/openssl/ssl.h
+          echo 'HEADER_SEARCH_PATHS = $(inherited) /work/ci-include' > openssl.xcconfig
+      - name: Archive
+        shell: bash
+        env:
+          XCODE_RUNNER: ${{ steps.xcode.outputs.runner }}
+          ROOTFS: ${{ steps.xcode.outputs.root }}
+          IKERNEL: ${{ steps.xcode.outputs.ikernel }}
+        run: |
+          mkdir -p build/logs
+          rm -rf AltStore/Resources/Icons.xcassets/Modern/*
+          "$XCODE_RUNNER" --root "$ROOTFS" --ikernel "$IKERNEL" --timeout 5400 \
+            -- /bin/bash -ec '
+              cd /work/workspace
+              make -B build XCODEBUILD_FLAGS="-destination generic/platform=iOS \
+                -xcconfig /work/openssl.xcconfig \
+                -derivedDataPath /work/DerivedData \
+                -clonedSourcePackagesDirPath /work/SourcePackages -skipPackageUpdates"
+            ' 2>&1 | tee build/logs/build.log
+      - name: Unmount
+        if: always() && steps.xcode.outputs.cleanup != ''
+        env:
+          CLEANUP: ${{ steps.xcode.outputs.cleanup }}
+        run: bash "$CLEANUP"
+      - name: Package IPA
+        shell: bash
+        run: |
+          sudo apt-get install -y --no-install-recommends make zip unzip
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/bin/ldid" https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_aarch64
+          chmod +x "$RUNNER_TEMP/bin/ldid"
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          make fakesign ipa 2>&1 | tee -a build/logs/build.log
+          ls -lh SideStore.ipa
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SideStore-fix.ipa
+          path: SideStore.ipa
+          if-no-files-found: error
