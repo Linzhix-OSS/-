@@ -20,10 +20,10 @@ jobs:
           ls -lh
           gcc -O2 -o dylibify dylibify.c
           curl -fsSL -o lc.ipa "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa"
-          curl -fsSL -o ldid.tar.gz "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_linux_x86_64.tar.gz" || curl -fsSL -o ldid.tar.gz "https://github.com/coolstar/ldid/releases/download/v2.1.5/ldid_linux_x86_64.tar.gz"
-          tar xzf ldid.tar.gz || true
+          git clone --depth 1 https://github.com/ProcursusTeam/ldid.git ldid-src
+          make -C ldid-src -j4
+          LDID=ldid-src/ldid
           ls -la
-          LDID=$(find . -maxdepth 2 -name ldid -type f | head -1)
           chmod +x "$LDID" dylibify
           mkdir -p work && cd work
           unzip -q ../lc.ipa
