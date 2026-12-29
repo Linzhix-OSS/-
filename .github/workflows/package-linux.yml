@@ -1,0 +1,65 @@
+name: Package LC Fix Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SideStore-fix.ipa
+          run-id: 52567654144
+          github-token: ${{ github.token }}
+      - name: Package combined IPA
+        run: |
+          set -e
+          ls -lh
+          gcc -O2 -o dylibify dylibify.c
+          curl -fsSL -o lc.ipa "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa"
+          curl -fsSL -o ldid.tar.gz "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_linux_x86_64.tar.gz" || curl -fsSL -o ldid.tar.gz "https://github.com/coolstar/ldid/releases/download/v2.1.5/ldid_linux_x86_64.tar.gz"
+          tar xzf ldid.tar.gz || true
+          ls -la
+          LDID=$(find . -maxdepth 2 -name ldid -type f | head -1)
+          chmod +x "$LDID" dylibify
+          mkdir -p work && cd work
+          unzip -q ../lc.ipa
+          mkdir -p ss && cd ss && unzip -q ../../SideStore.ipa && cd ..
+          rm -rf Payload/LiveContainer.app/Frameworks/SideStoreApp.framework
+          mv ss/Payload/SideStore.app Payload/LiveContainer.app/Frameworks/SideStoreApp.framework
+          ../dylibify ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore.dylib
+          rm ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore
+          mv ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore.dylib ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore
+          "../$LDID" -S"" ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore || "../$LDID" -S ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/SideStore
+          curl -fsSL -o Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/LCAppInfo.plist "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/.github/sidelc/LCAppInfo.plist"
+          cp ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/Intents.intentdefinition ./Payload/LiveContainer.app/ || true
+          cp ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/ViewApp.intentdefinition ./Payload/LiveContainer.app/ || true
+          rm -rf ./Payload/LiveContainer.app/Metadata.appintents
+          cp -r ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/Metadata.appintents ./Payload/LiveContainer.app/Metadata.appintents || true
+          if [ -f ./Payload/LiveContainer.app/Metadata.appintents/extract.actionsdata ]; then
+            sed -i 's/9SideStore20RefreshAllAppsIntentV/16SideStoreSupport20RefreshAllAppsIntentV/g' ./Payload/LiveContainer.app/Metadata.appintents/extract.actionsdata
+            sed -i 's/9SideStore26RefreshAllAppsWidgetIntentV/16SideStoreSupport26RefreshAllAppsWidgetIntentV/g' ./Payload/LiveContainer.app/Metadata.appintents/extract.actionsdata
+          fi
+          rm -rf ./Payload/LiveContainer.app/PlugIns/LiveWidgetExtension.appex
+          if [ -d ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/PlugIns/AltWidgetExtension.appex ]; then
+            mv ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/PlugIns/AltWidgetExtension.appex ./Payload/LiveContainer.app/PlugIns/LiveWidgetExtension.appex
+            python3 - << 'PY'
+          import plistlib
+          p='Payload/LiveContainer.app/PlugIns/LiveWidgetExtension.appex/Info.plist'
+          d=plistlib.load(open(p,'rb')); d['CFBundleIdentifier']='com.kdt.livecontainer.LiveWidget'; d['CFBundleExecutable']='LiveWidgetExtension'; plistlib.dump(d,open(p,'wb'))
+          PY
+            mv ./Payload/LiveContainer.app/PlugIns/LiveWidgetExtension.appex/AltWidgetExtension ./Payload/LiveContainer.app/PlugIns/LiveWidgetExtension.appex/LiveWidgetExtension
+            curl -fsSL -o /tmp/widget.xml "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/.github/sidelc/LiveWidgetExtension_adhoc.xml"
+            "../$LDID" -S/tmp/widget.xml ./Payload/LiveContainer.app/PlugIns/LiveWidgetExtension.appex/LiveWidgetExtension
+          fi
+          find Payload -type d -name "_CodeSignature" -exec rm -rf {} + || true
+          zip -qr ../LiveContainer-SideStore-fix.ipa Payload -x "._*" -x ".DS_Store" -x "__MACOSX"
+          ls -lh ../LiveContainer-SideStore-fix.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiveContainer-SideStore-fix.ipa
+          path: LiveContainer-SideStore-fix.ipa
+          if-no-files-found: error
